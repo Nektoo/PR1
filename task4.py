@@ -1,0 +1,15 @@
+import pandas as pd
+from sklearn.datasets import load_breast_cancer
+
+data = load_breast_cancer()
+df = pd.DataFrame(data.data, columns=data.feature_names)
+df['target'] = data.target
+
+print("Перші 5 записів DataFrame:")
+print(df.head())
+
+print("\nСтатистична інформація:")
+print(df.describe())
+
+print("\nКількість записів у кожному класі:")
+print(df['target'].value_counts())
